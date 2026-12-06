@@ -1,0 +1,24 @@
+{
+    "id": "burns_thermal",
+    "title": "Thermal Burn Treatment",
+    "description": "Immediate cooling is critical for thermal burns to stop tissue damage.",
+    "steps": [
+        "Remove person from heat source",
+        "Cool burn with cool running water (not ice) for 10-20 minutes",
+        "Remove clothing/jewelry near burn unless stuck",
+        "Cover with sterile non-stick dressing or clean cloth",
+        "Do not apply butter, oil, ointments, or home remedies",
+        "Take over-the-counter pain reliever if needed",
+        "Seek medical attention for burns larger than 3 inches, on face/hands/feet/genitals, or if deep"
+    ],
+    "warnings": [
+        "Do not use ice - it causes further tissue damage",
+        "Do not break blisters - they protect against infection",
+        "Do not apply butter, toothpaste, or other home remedies",
+        "Do not remove clothing stuck to burn"
+    ],
+    "keywords": [
+        "burn", "thermal", "scald", "fire", "heat", "blister", "cooling"
+    ],
+    "source": "WHO Burn Management Guidelines"
+}

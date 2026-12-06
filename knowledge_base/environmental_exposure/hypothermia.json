@@ -1,0 +1,26 @@
+{
+    "id": "environmental_hypothermia",
+    "title": "Hypothermia Treatment",
+    "description": "Gradual warming is essential - rapid rewarming can cause cardiac arrest.",
+    "steps": [
+        "Move to warm, dry shelter immediately",
+        "Remove wet clothing, replace with dry layers",
+        "Wrap in blankets/sleeping bag (include head)",
+        "Share body heat - skin-to-skin contact if possible",
+        "Give warm, sweet drinks if conscious and able to swallow",
+        "Apply warm (not hot) compresses to neck, chest, groin",
+        "Monitor breathing and pulse",
+        "Seek emergency medical care"
+    ],
+    "warnings": [
+        "Do not use direct heat (hot water bottles, heating pads, fire)",
+        "Do not rub or massage extremities",
+        "Do not give alcohol",
+        "Do not warm too quickly - can cause 'rewarming shock'",
+        "Handle gently - rough movement can trigger cardiac arrest"
+    ],
+    "keywords": [
+        "hypothermia", "cold", "freezing", "warming", "shivering", "unconscious"
+    ],
+    "source": "Wilderness Medical Society Guidelines"
+}

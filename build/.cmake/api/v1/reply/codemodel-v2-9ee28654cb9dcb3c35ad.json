@@ -1,0 +1,254 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Threads::Threads::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Threads__Threads-Release-a6f37e7d2ae072b1fe31.json",
+					"name" : "Threads::Threads",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::_ClassicPythonLibraries::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11___ClassicPythonLibraries-Release-71a2b725e953c1774c7a.json",
+					"name" : "pybind11::_ClassicPythonLibraries",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::embed::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__embed-Release-080f7b12f21901c22131.json",
+					"name" : "pybind11::embed",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::lto::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__lto-Release-f96fc4a78e4945ed09c2.json",
+					"name" : "pybind11::lto",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::module::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__module-Release-73f03d65e24ef032449d.json",
+					"name" : "pybind11::module",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::opt_size::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__opt_size-Release-f1fd823116d43c92f6d3.json",
+					"name" : "pybind11::opt_size",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::pybind11::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__pybind11-Release-c1aafadd26617550e14b.json",
+					"name" : "pybind11::pybind11",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::python_headers::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__python_headers-Release-e2a52d3dfb71feb0631d.json",
+					"name" : "pybind11::python_headers",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::python_link_helper::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__python_link_helper-Release-440eff21a12492727ea4.json",
+					"name" : "pybind11::python_link_helper",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::thin_lto::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__thin_lto-Release-e274156345ce3d44c8ed.json",
+					"name" : "pybind11::thin_lto",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11::windows_extras::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11__windows_extras-Release-17c070f73c1c6674b32b.json",
+					"name" : "pybind11::windows_extras",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pybind11_headers::@65981209405b66b93355",
+					"jsonFile" : "target-pybind11_headers-Release-de5897ee56300df4d87d.json",
+					"name" : "pybind11_headers",
+					"projectIndex" : 1
+				}
+			],
+			"directories" : 
+			[
+				{
+					"abstractTargetIndexes" : 
+					[
+						0
+					],
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-9f122a7dc4463e0d5324.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						3
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11
+					],
+					"build" : "external/pybind11",
+					"jsonFile" : "directory-external.pybind11-Release-b8df49460b1d9a9bde26.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "external/pybind11"
+				},
+				{
+					"build" : "tests",
+					"jsonFile" : "directory-tests-Release-a181d997816f0b87ad85.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "tests",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"abstractTargetIndexes" : 
+					[
+						0
+					],
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0,
+						2
+					],
+					"name" : "void_link_ai",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				},
+				{
+					"abstractTargetIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11
+					],
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "pybind11",
+					"parentIndex" : 0
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 2,
+					"id" : "test_audio::@a44f0ac069e85531cdee",
+					"jsonFile" : "target-test_audio-Release-07f07983350e19f33093.json",
+					"name" : "test_audio",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "test_emergency::@a44f0ac069e85531cdee",
+					"jsonFile" : "target-test_emergency-Release-75265774aaa897f91d09.json",
+					"name" : "test_emergency",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "test_protocol::@a44f0ac069e85531cdee",
+					"jsonFile" : "target-test_protocol-Release-17f936c6704f0ae76ba7.json",
+					"name" : "test_protocol",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "void_link_ai::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-void_link_ai-Release-6cdf685ef2f7b2615b3c.json",
+					"name" : "void_link_ai",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/himanshu/V.O.I.D-Link/build",
+		"source" : "/home/himanshu/V.O.I.D-Link"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 12
+	}
+}

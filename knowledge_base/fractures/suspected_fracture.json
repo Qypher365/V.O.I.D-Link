@@ -1,0 +1,25 @@
+{
+    "id": "fractures_suspected",
+    "title": "Suspected Fracture Immobilization",
+    "description": "Proper immobilization prevents further injury and reduces pain.",
+    "steps": [
+        "Do not move the person unless in immediate danger",
+        "Support the injured area in position found",
+        "Immobilize joints above and below the injury",
+        "Use splints or improvised materials (boards, rolled newspapers)",
+        "Pad splints well to prevent pressure points",
+        "Check circulation (color, temperature, pulse) before and after splinting",
+        "Apply ice pack wrapped in cloth to reduce swelling",
+        "Seek immediate medical attention"
+    ],
+    "warnings": [
+        "Do not attempt to realign or straighten the bone",
+        "Do not push protruding bone back in",
+        "Do not move person with suspected neck/back injury unless absolutely necessary",
+        "Loosen splint if fingers/toes become numb, cold, or blue"
+    ],
+    "keywords": [
+        "fracture", "broken bone", "bone", "immobilize", "splint", "swelling"
+    ],
+    "source": "Red Cross First Aid Guidelines"
+}

@@ -1,0 +1,24 @@
+{
+    "id": "dehydration_severe",
+    "title": "Severe Dehydration Management",
+    "description": "Rehydrate slowly - rapid fluid intake can cause complications.",
+    "steps": [
+        "Move to cool, shaded area",
+        "Sip small amounts of water or oral rehydration solution frequently",
+        "Target: 5-10 mL every 5 minutes",
+        "Monitor urine output and color",
+        "Rest completely",
+        "Cool with damp cloths if also heat-stressed",
+        "Seek medical attention if: no urination 8+ hours, confusion, rapid heartbeat, fainting"
+    ],
+    "warnings": [
+        "Do not drink large amounts rapidly - can cause vomiting or hyponatremia",
+        "Do not give salt tablets without medical guidance",
+        "Do not give fluids to unconscious person",
+        "Severe dehydration requires IV fluids - seek hospital"
+    ],
+    "keywords": [
+        "dehydration", "thirst", "water", "rehydration", "electrolyte", "heat"
+    ],
+    "source": "WHO Oral Rehydration Therapy Guidelines"
+}

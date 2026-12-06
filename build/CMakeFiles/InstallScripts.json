@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/himanshu/V.O.I.D-Link/build/cmake_install.cmake",
+		"/home/himanshu/V.O.I.D-Link/build/external/pybind11/cmake_install.cmake",
+		"/home/himanshu/V.O.I.D-Link/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

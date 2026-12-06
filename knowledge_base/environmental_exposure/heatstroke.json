@@ -1,0 +1,25 @@
+{
+    "id": "environmental_heatstroke",
+    "title": "Heatstroke Emergency Cooling",
+    "description": "Heatstroke is a life-threatening emergency requiring immediate cooling.",
+    "steps": [
+        "Call emergency services immediately",
+        "Move to cool, shaded area",
+        "Remove excess clothing",
+        "Cool rapidly: immerse in cool water OR apply wet cloths + fan",
+        "Apply ice packs to neck, armpits, groin",
+        "Monitor core temperature if possible",
+        "Continue cooling until temperature drops to 39°C (102°F)",
+        "Do not give fluids if unconscious or vomiting"
+    ],
+    "warnings": [
+        "Do not give fluids to unconscious person",
+        "Do not use ice water immersion for elderly/children without monitoring",
+        "Do not leave person alone",
+        "Heatstroke can cause organ failure - every minute counts"
+    ],
+    "keywords": [
+        "heatstroke", "heat exhaustion", "overheating", "cooling", "hyperthermia"
+    ],
+    "source": "WHO Heat-Health Action Plan"
+}

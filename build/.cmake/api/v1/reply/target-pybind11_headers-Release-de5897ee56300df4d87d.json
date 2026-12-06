@@ -1,0 +1,48 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library"
+		],
+		"files" : 
+		[
+			"external/pybind11/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 232,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 12
+	},
+	"id" : "pybind11_headers::@65981209405b66b93355",
+	"interfaceIncludes" : 
+	[
+		{
+			"isSystem" : true,
+			"path" : "/home/himanshu/V.O.I.D-Link/external/pybind11/include"
+		}
+	],
+	"name" : "pybind11_headers",
+	"paths" : 
+	{
+		"build" : "external/pybind11",
+		"source" : "external/pybind11"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

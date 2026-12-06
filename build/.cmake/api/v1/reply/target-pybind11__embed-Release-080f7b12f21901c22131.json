@@ -1,0 +1,109 @@
+{
+	"abstract" : true,
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include",
+			"set_property",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"external/pybind11/tools/pybind11Common.cmake",
+			"external/pybind11/CMakeLists.txt",
+			"external/pybind11/tools/pybind11Tools.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 251,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 72,
+				"parent" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 73,
+				"parent" : 2
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 228,
+				"parent" : 2
+			},
+			{
+				"file" : 2,
+				"parent" : 5
+			},
+			{
+				"command" : 3,
+				"file" : 2,
+				"line" : 146,
+				"parent" : 6
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 12
+	},
+	"id" : "pybind11::embed::@65981209405b66b93355",
+	"imported" : true,
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "pybind11::pybind11::@65981209405b66b93355"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "pybind11::pybind11::@65981209405b66b93355"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "pybind11::_ClassicPythonLibraries::@65981209405b66b93355"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "pybind11::pybind11::@65981209405b66b93355"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "pybind11::pybind11::@65981209405b66b93355"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "pybind11::_ClassicPythonLibraries::@65981209405b66b93355"
+		}
+	],
+	"name" : "pybind11::embed",
+	"paths" : 
+	{
+		"build" : "external/pybind11",
+		"source" : "external/pybind11"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

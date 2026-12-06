@@ -1,0 +1,25 @@
+{
+    "id": "lost_disoriented",
+    "title": "Lost or Disoriented",
+    "description": "Staying in place dramatically increases chances of being found.",
+    "steps": [
+        "STOP - do not wander",
+        "Assess situation: check for immediate dangers",
+        "Stay in one visible location",
+        "Signal for help: whistle (3 blasts), mirror, bright clothing",
+        "Conserve energy and water",
+        "Build shelter if nightfall approaching",
+        "Make yourself visible from air",
+        "Leave markers if you must move"
+    ],
+    "warnings": [
+        "Do not panic and run - increases disorientation",
+        "Do not follow unknown trails",
+        "Do not drink untreated water",
+        "Do not separate from group"
+    ],
+    "keywords": [
+        "lost", "disoriented", "navigation", "wilderness", "signal", "rescue"
+    ],
+    "source": "National Search and Rescue Guidelines"
+}

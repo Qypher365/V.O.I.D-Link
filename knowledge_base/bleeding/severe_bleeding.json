@@ -1,0 +1,25 @@
+{
+    "id": "bleeding_severe",
+    "title": "Severe Bleeding Control",
+    "description": "Life-threatening bleeding requires immediate action to stop blood loss.",
+    "steps": [
+        "Call emergency services immediately",
+        "Apply direct pressure with clean cloth or gauze",
+        "Maintain pressure continuously - do not peek",
+        "If blood soaks through, add more cloth on top - do not remove",
+        "Elevate wound above heart level if possible",
+        "Apply pressure to arterial pressure point if bleeding continues",
+        "Keep person warm and calm",
+        "Monitor breathing and consciousness"
+    ],
+    "warnings": [
+        "Do not remove embedded objects - stabilize them instead",
+        "Do not apply tourniquet unless trained and bleeding is life-threatening",
+        "Do not use improvised tourniquets (belts, cords) unless absolutely necessary",
+        "Do not give anything by mouth"
+    ],
+    "keywords": [
+        "bleeding", "blood", "hemorrhage", "cut", "wound", "arterial", "pressure"
+    ],
+    "source": "Red Cross First Aid Guidelines"
+}

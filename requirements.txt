@@ -1,0 +1,7 @@
+# Speech Recognition (STT)
+SpeechRecognition>=3.8.1
+pyaudio>=0.2.11
+vosk>=0.3.45
+
+# Text-to-Speech (TTS)
+pyttsx3>=2.90

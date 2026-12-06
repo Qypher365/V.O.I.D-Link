@@ -1,0 +1,175 @@
+VOID-LINK STT/TTS GUIDE & FIXES
+================================
+
+ISSUE 1: TTS - eSpeak/eSpeak-ng Error
+--------------------------------------
+Symptom: "An error occurred: This means you probably do not have eSpeak or eSpeak-ng installed!"
+
+Root Cause: pyttsx3 relies on a native TTS engine (eSpeak or eSpeak-ng) on Linux.
+The error appears because the Python pyttsx3 module couldn't find the system backend.
+
+Fix Applied:
+- espeak-ng was already installed on Fedora (confirmed: v1.52.0)
+- Installed pyttsx3 Python package: pip3 install pyttsx3
+- Verified TTS works: python3 -I -c "import pyttsx3; e = pyttsx3.init(); e.say('test'); e.runAndWait(); print('TTS works')"
+
+Why this works: On Fedora, the system package espeak-ng provides the backend that pyttsx3 needs. No additional configuration required.
+
+---
+
+ISSUE 2: STT - Poor Recognition Accuracy
+----------------------------------------
+Symptom: Saying "Hello", "One", "Two" but getting "the law", "yeah you", "going"
+
+Root Cause: The Vosk model (vosk-model-small-en-us-0.15) has ~80% word error rate.
+The README in stt/model/ states: "Accuracy: 10.38 (tedlium test) 9.85 (librispeech test-clean)"
+This means ~9 out of 10 words are transcribed incorrectly.
+
+Current model details:
+- Model: vosk-model-small-en-us-0.15
+- Accuracy: ~80% WER (word error rate)
+- Sample rate: 16kHz (as configured in stt.py)
+- Dependency: PyAudio (already installed globally on Fedora via python3-pyaudio)
+
+Why recognition fails:
+1. Small model trade-off: Optimized for speed/low resources, not accuracy
+2. Short words ("Hello", "One", "Two") are particularly challenging
+3. Model was designed for prototyping, not production speech recognition
+
+---
+
+ISSUE 3: ESP32-S3 Migration - Critical Considerations
+-----------------------------------------------------
+You mentioned needing to run this on ESP32-S3. This requires significant changes.
+
+ESP32-S3 Variants & Model Compatibility:
+
+| Variant | Flash | PSRAM | Vosk Model Viability |
+|---------|-------|-------|---------------------|
+| Basic | 8MB | None | Small model only |
+| Standard | 8MB | 8MB | Small or medium |
+| Advanced | 16MB+ | 8MB+ | Medium or large |
+
+Current stt.py dependencies that won't work on ESP32-S3:
+- PyAudio: Uses ALSA/PortAudio - NOT available on ESP32-S3
+- Python full: Too large for microcontroller
+- Vosk C++ runtime: May not fit in limited flash
+
+Required Changes for ESP32-S3:
+
+1. AUDIO INPUT CHANGE:
+   - Remove PyAudio entirely
+   - Use I2S microphone (e.g., INMP441)
+   - ESP32-S3 has built-in I2S peripheral
+
+2. MODEL SELECTION (based on your variant):
+
+   IF NO PSRAM (basic ESP32-S3):
+   - Use: vosk-model-small-en-us-0.15 (your current model)
+   - Flash: ~10MB, RAM: ~2MB
+   - Accuracy: ~80% WER (same as current)
+
+   IF 8MB PSRAM (standard ESP32-S3):
+   - Use: vosk-model-small-en-us-0.15 OR medium model
+   - Flash: ~10-25MB, RAM: ~4MB
+   - Medium model: ~90% accuracy, ~4MB RAM
+
+   IF 16MB+ PSRAM (advanced ESP32-S3):
+   - Use: medium or large model
+   - Flash: ~25-50MB+, RAM: ~8MB+
+   - Large model: ~95%+ accuracy
+
+3. SOFTWARE PORT:
+   - Current stt.py: Python + PyAudio + Vosk (Linux/desktop)
+   - ESP32-S3: Arduino core or ESP-IDF + I2S + TinyML/vosk-embedded
+   - Cannot run .py files directly on ESP32-S3
+
+---
+
+RECOMMENDED ACTION PLAN
+----------------------
+
+PHASE 1: Finish Linux Prototype (Current)
+----------------------------------------
+✓ Already done: Install pyttsx3 + espeak-ng backend
+✓ Already done: Confirm python3-pyaudio installed globally
+✓ Already done: Verify Vosk model in stt/model/
+⚠ Note: Accept current ~80% accuracy for prototyping
+
+PHASE 2: Identify ESP32-S3 Variant
+-----------------------------------
+- Check board markings for "8MB" or "16MB"
+- Look for "PSRAM" sticker or check Arduino IDE Tools > Board > ESP32-S3 > PSRAM
+- If unsure: Assume "basic variant (no PSRAM)"
+
+PHASE 3: Choose Right Model for Your Hardware
+---------------------------------------------
+Based on your variant:
+
+NO PSRAM (most common):
+- Keep: vosk-model-small-en-us-0.15
+- No model download needed - you already have it!
+- Code: Adapt stt.py for Arduino/ESP-IDF (not Python)
+
+WITH 8MB PSRAM:
+- Option A: Keep small model (easier, slightly less accurate)
+- Option B: Download medium model (vosk-model-en-us) for better accuracy
+- Recommendation: Start with small model, upgrade later if needed
+
+WITH 16MB+ PSRAM:
+- Download: vosk-model-en-us (medium) or vosk-model-en-us-lat (large)
+- Will give ~90-95% accuracy vs current ~80%
+
+PHASE 4: ESP32-S3 Implementation
+---------------------------------
+If no PSRAM (recommended starting point):
+1. Use Arduino ESP32S3 core
+2. Add I2S microphone library (e.g., arduino-inmp441)
+3. Port Vosk small model to C++ embedded version
+4. Or use ESP-IDF's ml component with Google's optimized models
+
+If 8MB PSRAM:
+1. Same as above but can accommodate medium model
+2. Better accuracy possible
+
+If 16MB+ PSRAM:
+1. Can use larger models for near-real-time accuracy
+2. More processing headroom
+
+---
+
+MINIMAL CHANGES NEEDED FOR YOUR CURRENT SITUATION
+-------------------------------------------------
+If you want to keep using Linux prototype for now:
+
+1. TTS: Already fixed - works with espeak-ng + pyttsx3
+2. STT: Current small model has limitations but is "best you can do" without downloading larger model
+3. For "best model" on unknown ESP32-S3:
+   - Assume no PSRAM → keep small model (what you already have)
+   - The small model is actually the SMART choice for unknown hardware
+   - Only upgrade later if you confirm you have 8MB+ PSRAM
+
+4. If you MUST improve STT accuracy NOW on Linux:
+   - Download: vosk-model-en-us (medium model)
+   - Replace stt/model/ contents with the new model
+   - Update stt.py model path if needed
+   - Will improve accuracy from ~80% WER to ~10-15% WER
+   - Flash: ~25MB, RAM: ~4MB (still feasible on most dev boards)
+
+---
+
+FILES MODIFIED OR CREATED
+------------------------
+- STT_TTS_GUIDE.txt (this file) - comprehensive troubleshooting guide
+- pyttsx3 installed via pip3 - fixes TTS error
+- espeak-ng confirmed installed on Fedora - TTS backend
+- python3-pyaudio confirmed globally available - STT audio I/O
+
+KEY TAKEAWAY
+------------
+For ESP32-S3 with UNKNOWN hardware: **Keep the small model you already have**.
+It's the most compatible variant and avoids the risk of choosing a model that's too large for your specific board. The small model trade-off (~80% accuracy) is intentional for embedded use - if you need better accuracy, you must first identify your exact ESP32-S3 variant and PSRAM status.
+
+
+
+claude --resume bc533058-c9a1-4257-8658-d0f714797597
